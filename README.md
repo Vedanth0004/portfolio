@@ -11,4 +11,6 @@ Open `index.html` in a browser. The site uses plain HTML, CSS and JavaScript and
 
 ## Contact
 
-The email address was not supplied. Replace the `[Email address]` placeholder in the contact section of `index.html` with your address. You can turn it into a `mailto:` link once you have an address to share.
+The inquiry form opens the visitor’s email app with the name, mobile number, email, inquiry type and message filled in. The visitor must send the draft. GitHub Pages does not process or store submissions.
+
+To change the receiving address, update both the contact link and the form’s `action="mailto:..."` in `index.html`. For automatic delivery without an email app, connect the form to a form service or backend.

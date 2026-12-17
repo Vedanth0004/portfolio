@@ -88,3 +88,43 @@ dialog.addEventListener('click', event => {
   }
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Prepare a client inquiry in the visitor's email app.
+const inquiryForm = document.querySelector('#inquiry-form');
+const phoneField = document.querySelector('#client-phone');
+const inquiryStatus = document.querySelector('#inquiry-status');
+
+inquiryForm.querySelectorAll('input, textarea').forEach(field => {
+  field.addEventListener('input', () => field.setCustomValidity(''));
+});
+
+inquiryForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const nameField = document.querySelector('#client-name');
+  const messageField = document.querySelector('#client-message');
+  const phone = phoneField.value.trim();
+  const digits = phone.replace(/\D/g, '');
+  nameField.setCustomValidity(nameField.value.trim() ? '' : 'Enter your name.');
+  messageField.setCustomValidity(messageField.value.trim() ? '' : 'Enter a message.');
+  phoneField.setCustomValidity(
+    /^\+?[\d\s().-]+$/.test(phone) && digits.length >= 7 && digits.length <= 15
+      ? '' : 'Enter a valid phone number with 7 to 15 digits.'
+  );
+  if (!inquiryForm.reportValidity()) return;
+
+  const data = new FormData(inquiryForm);
+  const type = String(data.get('type'));
+  const subject = 'Portfolio inquiry: ' + type;
+  const body = [
+    'Name: ' + String(data.get('name')).trim(),
+    'Mobile: ' + phone,
+    'Email: ' + String(data.get('email')).trim(),
+    'Inquiry type: ' + type,
+    '',
+    String(data.get('message')).trim()
+  ].join('\r\n');
+  const draft = inquiryForm.getAttribute('action') +
+    '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  inquiryStatus.textContent = 'Email draft requested. Send it from your email app to complete the inquiry.';
+  window.location.href = draft;
+});

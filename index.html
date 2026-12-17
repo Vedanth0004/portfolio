@@ -158,9 +158,43 @@
           <div class="section-heading">
             <p class="eyebrow"><span class="section-number">05</span> CONTACT</p>
             <h2 id="contact-title">Let’s connect</h2>
-            <p>Email address</p>
+            <p>Send a project inquiry or a message.</p>
+            <a class="contact-email" href="mailto:vedanthg46@gmail.com">vedanthg46@gmail.com</a>
           </div>
-          <span class="contact-placeholder">vedanthg46@gmail.com</span>
+          <form class="inquiry-form" id="inquiry-form" action="mailto:vedanthg46@gmail.com" method="post" enctype="text/plain">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="client-name">Your name</label>
+                <input id="client-name" name="name" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="form-field">
+                <label for="client-phone">Mobile number</label>
+                <input id="client-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-help" required>
+                <small id="phone-help">Include your country code.</small>
+              </div>
+              <div class="form-field">
+                <label for="client-email">Email address</label>
+                <input id="client-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="form-field">
+                <label for="inquiry-type">Inquiry type</label>
+                <select id="inquiry-type" name="type" required>
+                  <option value="">Select an inquiry type</option>
+                  <option>Project inquiry</option>
+                  <option>Collaboration</option>
+                  <option>General question</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="client-message">Message</label>
+                <textarea id="client-message" name="message" rows="5" maxlength="3000" placeholder="Tell me about your project or question." required></textarea>
+              </div>
+            </div>
+            <p class="form-note">This opens your email app with the inquiry ready to send. Please avoid including sensitive information.</p>
+            <button class="button inquiry-submit" type="submit">Prepare inquiry <span aria-hidden="true">→</span></button>
+            <p id="inquiry-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
